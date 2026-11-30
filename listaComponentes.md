@@ -21,6 +21,7 @@
 | 9 | `ComboField` | campo |
 | 9.1 | `TextNumericoField` | campo |
 | 9.2 | `TextEmailField` | campo |
+| 9.3 | `TextCepField` | campo |
 | 10 | `GridField` | grid de consulta |
 | 11 | `LookUpField` + `LookupDefinicao` | campo de pesquisa (precisa do backend) |
 | 12 | `Carregando` | tela de espera |
@@ -183,6 +184,19 @@ Props comuns +
 | `aceitaInvalido` | `boolean` | não | `false` | `true` deixa sair com formato inválido (dado antigo/legado) |
 
 Largura padrão 40; placeholder `nome@dominio.com.br`. **Regras (todas dentro do componente):** tudo em minúsculas, sem espaços, só caracteres permitidos em e-mail (sem acento), um só `@` (os seguintes são descartados), até 254 caracteres no total e 64 antes do `@`. Ao sair confere o formato (`parte@dominio.ext`, sem pontos seguidos nem no início/fim da parte local, domínio com ponto): inválido mostra `E-mail inválido`, deixa o campo vermelho e não deixa sair. Vazio nunca bloqueia. Comportamento comum dos campos: ver §3.
+
+---
+
+## 9.3 `TextCepField` — CEP `99.999-999` (versão 0.0.3)
+
+Props comuns +
+
+| Parâmetro | Tipo | Obrig. | Padrão | Explicação |
+|---|---|---|---|---|
+| `value` | `number` | sim | — | CEP **numérico sem máscara** (`1310100` = `01.310-100`). Vazio = `0`. Zero à esquerda e máscara são só de exibição |
+| `onChange` | `(r: CampoResultado<number>) => void` | sim | — | `r.valor` numérico; vazio = `0` |
+
+Largura padrão 10; placeholder `00.000-000`. Só números, máscara enquanto digita. Ao sair, menos de 8 dígitos mostra `CEP incompleto (8 dígitos)` e bloqueia (não completa com zeros). Vazio nunca bloqueia. Não consulta endereço. Comportamento comum dos campos: ver §3.
 
 ---
 

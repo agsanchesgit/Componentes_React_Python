@@ -18,14 +18,14 @@ Requisitos: Node 20+ com npm, React 18+, Python 3.11+. Em todos os exemplos abai
 ```powershell
 cd D:\Componentes_React_Python\frontend
 npm install
-npm pack --pack-destination C:\temp          # gera C:\temp\componentes-react-0.0.2.tgz (roda o build sozinho)
+npm pack --pack-destination C:\temp          # gera C:\temp\componentes-react-0.0.3.tgz (roda o build sozinho)
 ```
 
 ### 1.2 Instalar no projeto
 
 ```powershell
 cd C:\meu-projeto\frontend
-npm install C:\temp\componentes-react-0.0.2.tgz
+npm install C:\temp\componentes-react-0.0.3.tgz
 ```
 
 Outras formas, se preferir: `npm install file:D:/Componentes_React_Python/frontend` (aponta para a pasta; rode `npm run build` lá antes) ou um workspace npm. `react` e `react-dom` (>= 18) são **peerDependencies**: o seu projeto já os tem.
@@ -96,7 +96,7 @@ const [nascimento, setNascimento] = useState<Date>(MIN_DATE);
 <DataField label="Nascimento" value={nascimento} onChange={(r) => setNascimento(r.valor)} />
 ```
 
-Cada componente tem o seu manual: `Manual_DataField`, `Manual_DataHoraField`, `Manual_CpfField`, `Manual_CnpjField`, `Manual_MmAaaaField`, `Manual_ComboField`, `Manual_GridField`, `Manual_LookUpField`, `Manual_FNC_FORMATA`, `Manual_Carregando` (e `Manual_CamposComuns` para o que todos os campos compartilham).
+Cada componente tem o seu manual: `Manual_DataField`, `Manual_DataHoraField`, `Manual_CpfField`, `Manual_CnpjField`, `Manual_MmAaaaField`, `Manual_ComboField`, `Manual_GridField`, `Manual_LookUpField`, `Manual_TextNumericoField`, `Manual_TextEmailField`, `Manual_TextCepField`, `Manual_FNC_FORMATA`, `Manual_Carregando` (e `Manual_CamposComuns` para o que todos os campos compartilham).
 
 ### 1.6 Tema
 
@@ -195,7 +195,7 @@ ou o `CORSMiddleware` do FastAPI. Em produção, sirva front e API sob o mesmo d
 
 ```powershell
 cd D:\Componentes_React_Python\frontend; npm pack --pack-destination C:\temp
-cd C:\meu-projeto\frontend;             npm install C:\temp\componentes-react-0.0.2.tgz
+cd C:\meu-projeto\frontend;             npm install C:\temp\componentes-react-0.0.3.tgz
 cd C:\meu-projeto\backend;              .venv\Scripts\python -m pip install --upgrade D:\Componentes_React_Python\backend
 ```
 

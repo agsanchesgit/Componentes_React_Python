@@ -14,6 +14,7 @@ export { MmAaaaField } from "./campos/MmAaaaField";
 export { ComboField } from "./campos/ComboField";
 export { TextNumericoField } from "./campos/TextNumericoField";
 export { TextEmailField } from "./campos/TextEmailField";
+export { TextCepField } from "./campos/TextCepField";
 export type {
   CampoBaseProps,
   CampoEnabled,
@@ -26,6 +27,7 @@ export type {
   DataFieldProps,
   DataHoraFieldProps,
   MmAaaaFieldProps,
+  TextCepFieldProps,
   TextEmailFieldProps,
   TextNumericoFieldProps,
 } from "./campos/campos.types";

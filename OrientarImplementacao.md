@@ -4,7 +4,7 @@
 > `Leia OrientarImplementacao.md e implemente o componente <nome_componente> na tela <tal>` — por exemplo `... o componente DataField ...`.
 > **Para o Claude:** leia **(A) Regras gerais**, **(B) Preparação do projeto** e **somente a seção do componente pedido** (C). Para a lista completa de parâmetros, use o `listaComponentes.md`; para detalhes, o manual do componente em `.claude/docs/manuais/`.
 
-Nomes aceitos de `<nome_componente>`: `ComponentesProvider`, `FNC_FORMATA`, `DataField`, `DataHoraField`, `CpfField`, `CnpjField`, `MmAaaaField`, `ComboField`, `TextNumericoField`, `TextEmailField`, `GridField`, `LookUpField`, `Carregando`, `BackendLookup`.
+Nomes aceitos de `<nome_componente>`: `ComponentesProvider`, `FNC_FORMATA`, `DataField`, `DataHoraField`, `CpfField`, `CnpjField`, `MmAaaaField`, `ComboField`, `TextNumericoField`, `TextEmailField`, `TextCepField`, `GridField`, `LookUpField`, `Carregando`, `BackendLookup`.
 
 ---
 
@@ -147,6 +147,23 @@ Igual ao C.3, com `Date` completo (data **e** hora, sempre com segundos). Difere
 
 **Armadilhas:** formato inválido bloqueia a saída do campo (como nos CPF/CNPJ); acentos não são aceitos (e-mail é ASCII); Enter move o foco em vez de enviar o formulário.
 **Conferir:** `Manual_TextEmailField.md`.
+
+### C.8.3 `TextCepField`
+
+**Quando usar:** todo campo de CEP editável (versão 0.0.3 ou posterior).
+
+**Como:**
+1. Estado numérico: `const [cep, setCep] = useState(0);` (vazio = `0`).
+2. Troque o `<input>` de CEP por:
+   ```tsx
+   <TextCepField label="CEP" value={cep} onChange={(r) => { setCep(r.valor); /* guarde r.valido */ }} />
+   ```
+3. **Não** repita máscara nem validação de tamanho por fora: estão no componente.
+4. Ao **enviar à API**: `r.valor` é `number`, para coluna numérica; vazio é `0` (converta em nulo se o banco pedir). Se o backend ou um contrato externo guarda texto, envie `String(cep).padStart(8, "0")`. Ao **receber**: `value={Number(texto || 0)}`.
+5. Consulta de endereço pelo CEP é do projeto: faça no `onChange` quando `!r.vazio && r.valido`.
+
+**Armadilhas:** o `onChange` só dispara se o texto mudou (passar pelo campo não reconsulta); CEP incompleto bloqueia a saída; no inválido `valor` vem `0`.
+**Conferir:** `Manual_TextCepField.md`.
 
 ### C.9 `GridField`
 

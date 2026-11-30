@@ -95,6 +95,12 @@ export interface TextNumericoFieldProps extends CampoBaseProps {
   percentual?: boolean;
 }
 
+/** CEP numérico sem máscara (`1310100` = 01.310-100); vazio = 0. A máscara e o zero à esquerda são só de exibição. */
+export interface TextCepFieldProps extends CampoBaseProps {
+  value: number;
+  onChange: (resultado: CampoResultado<number>) => void;
+}
+
 /** E-mail em minúsculas, sem espaços; vazio = "". */
 export interface TextEmailFieldProps extends CampoBaseProps {
   value: string;
