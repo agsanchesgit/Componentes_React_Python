@@ -116,7 +116,10 @@ def _fncCondicaoTexto(d: LookupDefinicao, dialeto: Dialeto, coletor: _Coletor, t
     wOpEntre = d.operador_entre_colunas.value
     wPorColuna: list[str] = []
     for wColuna in d.colunas_base_pesquisa:
-        wPartes = [f"UPPER({wColuna}) LIKE UPPER({coletor.fncReferenciar(n)}) ESCAPE '\\'" for n in wNomes]
+        wPartes = [
+            f"{dialeto.fncComparavel(wColuna)} LIKE {dialeto.fncComparavel(coletor.fncReferenciar(n))} ESCAPE '\\'"
+            for n in wNomes
+        ]
         wPorColuna.append("(" + f" {wOpColuna} ".join(wPartes) + ")")
     return "(" + f" {wOpEntre} ".join(wPorColuna) + ")"
 

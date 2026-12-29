@@ -67,7 +67,7 @@ As chaves de cada linha em `linhas` são **as colunas como foram configuradas** 
 
 ### Regras de negócio
 
-- **Texto**: separado em palavras; cada palavra vira `UPPER(col) LIKE UPPER(:p) ESCAPE '\'` (com `%`, `_` e `\` digitados escapados). Palavras na mesma coluna combinam com `operadorNaColuna` (padrão AND); colunas combinam com `operadorEntreColunas` (padrão OR).
+- **Texto**: separado em palavras; cada palavra vira `UPPER(col) LIKE UPPER(:p) ESCAPE '\'` (com `%`, `_` e `\` digitados escapados). Palavras na mesma coluna combinam com `operadorNaColuna` (padrão AND); colunas combinam com `operadorEntreColunas` (padrão OR). No **PostgreSQL**, a partir do `componentes_py` 0.0.3, a pesquisa por palavras também **ignora acentos** (`translate` nos dois lados: `medico` acha `Médico`; sem extensão `unaccent`). Oracle e SQL Server seguem só com `UPPER`.
 - **`POR_ORDEM_ALFABETICA`**: `UPPER(col) >= UPPER(:texto)`, ordenado pela coluna; só 1 coluna base.
 - **Mínimo de 3 caracteres** quando a pesquisa é **só** por texto (piso do backend). Com CPF, CNPJ ou data, o texto pode ser menor.
 - **Pesquisa ao abrir** (opcional): com `definicao.pesquisarAoAbrir` **e** `ConfiguracaoLookup.permitir_pesquisa_ao_abrir(definicao, usuario)` devolvendo `True`, a pesquisa aceita nenhum critério e texto de qualquer tamanho (o teto de linhas continua). A definição vem do front, por isso a liberação é do projeto. Ex.: `permitir_pesquisa_ao_abrir=lambda d, u: d.nome_tabela == "tomadores"`.

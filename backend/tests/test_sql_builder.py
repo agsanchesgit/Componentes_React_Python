@@ -85,7 +85,10 @@ def test_postgresql_usa_limit_e_parametros_nomeados():
     wDefinicao = fncDefinicaoValida(banco=LookupBanco.POSTGRESQL, qtde_linhas=10)
     wConsulta = fncPesquisa(wDefinicao, fncTexto("alex"))
 
-    assert "LIKE UPPER(%(p0)s) ESCAPE '\\'" in wConsulta.sql
+    # sem acentos, dos dois lados: "Jose" acha "José"
+    assert "translate(UPPER(%(p0)s), '" in wConsulta.sql
+    assert "LIKE translate(UPPER(%(p0)s)" in wConsulta.sql
+    assert wConsulta.sql.count("translate(UPPER(") == 2 * wConsulta.sql.count(" LIKE ")
     assert wConsulta.sql.endswith("ORDER BY NM_PRESTADOR LIMIT 11")
     assert "TOP" not in wConsulta.sql
     assert "FETCH FIRST" not in wConsulta.sql

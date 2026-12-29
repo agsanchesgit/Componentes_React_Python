@@ -314,7 +314,7 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `tipoColunaRetorno` | `"NUMERO" \| "TEXTO" \| "DATA"` | sim | Tipo do código (define o tipo de `value`) |
 | `colunaDescricao` | `string` | sim | Coluna que preenche a Descrição |
 | `colunasBasePesquisa` | `string[]` | sim | Colunas pesquisadas pelo texto |
-| `tipoConsulta` | `"POR_LIKE" \| "POR_ORDEM_ALFABETICA"` | sim | `POR_LIKE`: cada palavra vira `LIKE %p%`. `POR_ORDEM_ALFABETICA`: `>=` o texto, ordenado (só 1 coluna em `colunasBasePesquisa`) |
+| `tipoConsulta` | `"POR_LIKE" \| "POR_ORDEM_ALFABETICA"` | sim | `POR_LIKE`: cada palavra vira `LIKE %p%` (no PostgreSQL, a partir do `componentes_py` 0.0.3, ignora acentos). `POR_ORDEM_ALFABETICA`: `>=` o texto, ordenado (só 1 coluna em `colunasBasePesquisa`) |
 | `operadorNaColuna` | `"AND" \| "OR"` | não | Entre as palavras da mesma coluna (padrão `AND`) |
 | `operadorEntreColunas` | `"AND" \| "OR"` | não | Entre as colunas (padrão `OR`) |
 | `colunasGrid` | `{ coluna, cabecalho }[]` | sim | Colunas do grid do modal |

@@ -12,6 +12,10 @@ from typing import Any
 
 from ..lookup.definicao import LookupBanco
 
+# Letras acentuadas (maiúsculas e minúsculas) e a letra simples, em maiúscula, de cada uma.
+_COM_ACENTO = "ÁÀÂÃÄÅÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑÝáàâãäåéèêëíìîïóòôõöúùûüçñý"
+_SEM_ACENTO = "AAAAAAEEEEIIIIOOOOOUUUUCNY" * 2
+
 
 class Dialeto(ABC):
     """Contrato de um banco para o montador de SQL."""
@@ -34,6 +38,10 @@ class Dialeto(ABC):
     def fncEscaparLike(self, texto: str) -> str:
         """Escapa os curingas do LIKE, para o texto do usuário valer literalmente (ESCAPE '\\')."""
         return texto.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+    def fncComparavel(self, expressao: str) -> str:
+        """Como os dois lados do LIKE são comparados. Sem diferenciar maiúsculas; o PostgreSQL ignora também acentos."""
+        return f"UPPER({expressao})"
 
     def fncProtegerSql(self, sql: str) -> str:
         """Protege trechos de SQL vindos do front (filtro, select) antes de entrarem na consulta."""
@@ -75,6 +83,10 @@ class DialetoPostgresql(Dialeto):
 
     def fncPlaceholder(self, nome: str) -> str:
         return f"%({nome})s"
+
+    def fncComparavel(self, expressao: str) -> str:
+        # `translate` é do próprio banco: dispensa a extensão `unaccent`.
+        return f"translate(UPPER({expressao}), '{_COM_ACENTO}', '{_SEM_ACENTO}')"
 
     def fncLimiteFim(self, limite: int) -> str:
         return f" LIMIT {limite}"
