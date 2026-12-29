@@ -22,7 +22,7 @@ describe("DataField", () => {
   it("máscara ao digitar, valor ao sair e dia da semana", async () => {
     const wUsuario = userEvent.setup();
     const wOnChange = vi.fn();
-    render(<DataField label="Nascimento" value={MIN_DATE} onChange={wOnChange} />);
+    render(<DataField label="Nascimento" value={MIN_DATE} onChange={wOnChange} mostrarDiaDaSemana />);
     const wCampo = screen.getByLabelText("Nascimento") as HTMLInputElement;
 
     await wUsuario.type(wCampo, "10052026");

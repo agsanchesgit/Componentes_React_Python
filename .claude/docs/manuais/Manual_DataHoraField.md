@@ -23,7 +23,7 @@ Props idênticas às do `DataField`. Largura padrão **19**. Placeholder `DD/MM/
 - **F4** ou o botão abre o painel: calendário + campos **Hora**, **Minuto** e **Segundo** + botão **Aplicar**.
   - Os campos de hora funcionam como relógio: mantêm os dois últimos dígitos digitados e limitam a 23 / 59 / 59 (digitar `99` na hora vira `23`).
   - **Aplicar** só fica ativo depois de escolher um dia. Se o resultado estiver fora da faixa, o painel mostra a mensagem e não aplica.
-- O dia da semana aparece dentro do campo, como no `DataField`.
+- Dia da semana só com `mostrarDiaDaSemana` (padrão `false`, desde a 0.0.4), como no `DataField`.
 
 ## Armadilhas
 

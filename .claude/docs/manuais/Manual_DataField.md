@@ -27,7 +27,7 @@ Campo de data `DD/MM/AAAA` com calendário. Comportamento comum (teclado, bloque
 - Aceita de **01/01/1850 a 31/12/2100**, ano sempre com 4 dígitos. Fora disso: `Ano deve estar entre 1850 e 2100`.
 - Data inexistente (30/02, 31/04, mês 13): `Data inválida`, bloqueia a saída.
 - Fora de `menorData`/`maiorData`: `Data deve ser igual ou posterior a ...` / `... anterior a ...`.
-- **O dia da semana aparece dentro do campo**, entre parênteses, quando o campo está preenchido, válido e sem foco: `(dom)`, `(seg)`...
+- **Dia da semana** só com `mostrarDiaDaSemana` (padrão `false`, desde a 0.0.4): aparece dentro do campo, entre parênteses, quando o campo está preenchido, válido e sem foco: `(dom)`, `(seg)`...
 - **F4** ou o botão abre o calendário: seletor de mês e ano, setas de mês, botão **Hoje**. Dias fora da faixa ficam desabilitados. Escolher um dia fecha o painel e devolve o foco ao campo.
 
 ## Exemplo com faixa e obrigatório

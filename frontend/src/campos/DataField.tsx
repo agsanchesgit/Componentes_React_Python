@@ -12,7 +12,7 @@ import { fncAplicarPadrao, fncSomenteDigitos } from "./documentos";
 /**
  * Campo de data (`DD/MM/AAAA`) com calendário. Data inexistente bloqueia a saída (campo vermelho + mensagem).
  * Aceita de 01/01/1850 a 31/12/2100, dentro de `menorData` e `maiorData` quando informados.
- * Vazio nunca bloqueia e é devolvido como `MIN_DATE`. Depois de sair do campo mostra o dia da semana.
+ * Vazio nunca bloqueia e é devolvido como `MIN_DATE`. Com `mostrarDiaDaSemana`, mostra o dia depois de sair do campo.
  */
 export function DataField({
   value,
@@ -26,6 +26,7 @@ export function DataField({
   placeholder = "DD/MM/AAAA",
   id,
   className,
+  mostrarDiaDaSemana = false,
 }: DataFieldProps) {
   const wInputRef = useRef<HTMLInputElement>(null);
   const [wAberto, prcDefinirAberto] = useState(false);
@@ -72,10 +73,14 @@ export function DataField({
       mascarar={(t) => fncAplicarPadrao(fncSomenteDigitos(t).slice(0, 8), "XX/XX/XXXX")}
       validar={fncValidar}
       onResolver={prcAoResolver}
-      sufixo={(t) => {
-        const wData = fncLerData(t).data;
-        return wData ? fncDiaDaSemana(wData) : null;
-      }}
+      sufixo={
+        mostrarDiaDaSemana
+          ? (t) => {
+              const wData = fncLerData(t).data;
+              return wData ? fncDiaDaSemana(wData) : null;
+            }
+          : undefined
+      }
       onF4={() => prcDefinirAberto(true)}
       acao={
         <Popover

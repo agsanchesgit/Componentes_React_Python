@@ -30,6 +30,8 @@ export interface DataFieldProps extends CampoBaseProps {
   menorData?: Date;
   /** Maior data aceita. `MIN_DATE` ou omitido = sem limite (o teto é 31/12/2100). */
   maiorData?: Date;
+  /** Mostra o dia da semana dentro do campo, depois de sair. Padrão: false. */
+  mostrarDiaDaSemana?: boolean;
 }
 
 /** Vazio = `MIN_DATE`. Sempre com segundos (`DD/MM/AAAA HH:MI:SS`). */

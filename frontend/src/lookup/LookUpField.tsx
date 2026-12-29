@@ -50,6 +50,8 @@ export function LookUpField({
   onErro,
   id,
   className,
+  abrirAoMontar = false,
+  onPesquisaCancelada,
 }: LookUpFieldProps) {
   const wTipo = definicao.tipoColunaRetorno;
   const wApi = useLookupApi(definicao, { cache: criarCacheNoClient, debug: debugMode });
@@ -63,7 +65,7 @@ export function LookUpField({
   const [wDescricao, prcDefinirDescricao] = useState("");
   const [wMensagem, prcDefinirMensagem] = useState<string | null>(null);
   const [wBloquear, prcDefinirBloquear] = useState(false);
-  const [wAberto, prcDefinirAberto] = useState(false);
+  const [wAberto, prcDefinirAberto] = useState(() => abrirAoMontar && enabled === "ENABLE");
   const [wFocado, prcDefinirFocado] = useState(false);
 
   // Sincronização com o `value` do consumidor (componente controlado), feita durante o render.
@@ -331,7 +333,10 @@ export function LookUpField({
 
       <LookUpModal
         aberto={wAberto}
-        onFechar={() => prcDefinirAberto(false)}
+        onFechar={(filtros) => {
+          prcDefinirAberto(false);
+          onPesquisaCancelada?.(filtros);
+        }}
         onEscolher={prcAoEscolher}
         focoAoFechar={wInputRef}
         definicao={definicao}

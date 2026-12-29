@@ -110,6 +110,10 @@ export interface LookUpFieldProps {
   onErro?: (erro: unknown) => void;
   id?: string;
   className?: string;
+  /** Já abre o modal de pesquisa quando o campo entra na tela. */
+  abrirAoMontar?: boolean;
+  /** O modal foi fechado sem escolher: o que estava nos filtros, para a tela aproveitar num cadastro novo. */
+  onPesquisaCancelada?: (filtros: LookupCriteriosEnvio) => void;
 }
 
 // ---- contrato HTTP

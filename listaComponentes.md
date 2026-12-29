@@ -100,7 +100,7 @@ Props comuns +
 | `menorData` | `Date` | não | sem limite | Menor data aceita (compara só o **dia**). `MIN_DATE`/omitido = sem limite (piso real: 01/01/1850) |
 | `maiorData` | `Date` | não | sem limite | Maior data aceita (só o dia). Teto real: 31/12/2100 |
 
-Largura padrão 12; placeholder `DD/MM/AAAA`. Aceita 1850 a 2100, ano com 4 dígitos. Mostra o dia da semana `(dom)` dentro do campo depois de sair. F4/botão abre o calendário.
+Largura padrão 12; placeholder `DD/MM/AAAA`. Aceita 1850 a 2100, ano com 4 dígitos. Com a prop `mostrarDiaDaSemana` (padrão `false`, desde a 0.0.4), mostra o dia da semana `(dom)` dentro do campo depois de sair; vale também para o `DataHoraField`. F4/botão abre o calendário.
 
 ## 5. `DataHoraField` — data e hora `DD/MM/AAAA HH:MI:SS`
 
@@ -281,6 +281,8 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `mascaraCodigo` | `string` | não | — | Máscara do `FNC_FORMATA` do Código, aplicada **fora do foco** com o código válido |
 | `mascaraGrid` | `Record<string, string \| (linha) => string \| undefined>` | não | — | Máscara por coluna do grid do modal; função permite variar por linha |
 | `mapaValores` | `Record<string, Record<string, string>>` | não | — | Tradução de siglas por coluna: `{ tp_situacao: { A: "Ativo", I: "Inativo" } }` (vale antes da máscara) |
+| `abrirAoMontar` | `boolean` | não | `false` | Já abre o modal de pesquisa quando o campo entra na tela (desde a 0.0.4) |
+| `onPesquisaCancelada` | `(filtros) => void` | não | — | Modal fechado sem escolher: recebe `{ texto?, dtNascto?, cpf?, cnpj? }` digitados (desde a 0.0.4) |
 | `highlightDoTermoBuscado` | `boolean` | não | `false` | Marca no grid as palavras pesquisadas |
 | `larguraGridPx` | `number` | não | `1000` | Largura do modal (limitada à tela) |
 | `corFundoModal` | `string` | não | `rgb(255, 255, 255)` | Cor de fundo do modal |

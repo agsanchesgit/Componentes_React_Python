@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
 
 import { CnpjField } from "../campos/CnpjField";
 import { CpfField } from "../campos/CpfField";
@@ -35,7 +35,7 @@ function fncDoisDigitos(n: number): string {
 
 interface LookUpModalProps {
   aberto: boolean;
-  onFechar: () => void;
+  onFechar: (filtros: LookupCriteriosEnvio) => void;
   onEscolher: (linha: LookupLinha) => void;
   /** Devolve o foco ao campo Código quando o modal fecha. */
   focoAoFechar: RefObject<HTMLInputElement | null>;
@@ -54,10 +54,13 @@ interface LookUpModalProps {
 }
 
 export function LookUpModal(props: LookUpModalProps) {
+  // O que está nos filtros agora, para devolver a quem fecha sem escolher (Cancelar, × ou Esc).
+  const wRefFiltros = useRef<Filtros>({ texto: "", dt: MIN_DATE, cpf: 0, cnpj: "" });
+  const prcFechar = () => props.onFechar(fncCriteriosDigitados(wRefFiltros.current));
   return (
     <Dialogo
       aberto={props.aberto}
-      aoFechar={props.onFechar}
+      aoFechar={prcFechar}
       titulo={props.titulo}
       // largura e cor vêm das props; o max-width limita à tela
       estilo={{ width: props.larguraGridPx, maxWidth: "calc(100vw - 2rem)", backgroundColor: props.corFundoModal }}
@@ -68,7 +71,7 @@ export function LookUpModal(props: LookUpModalProps) {
       aoFecharFoco={() => props.focoAoFechar.current?.focus()}
     >
       {/* o conteúdo só existe aberto: cada abertura começa em branco */}
-      <Conteudo {...props} />
+      <Conteudo {...props} onCancelar={prcFechar} refFiltros={wRefFiltros} />
     </Dialogo>
   );
 }
@@ -87,8 +90,28 @@ function fncIdDoPrimeiroCampo(definicao: LookupDefinicao): string {
   return "lk-texto";
 }
 
+/** Os filtros preenchidos, sem mínimo de caracteres: datas em AAAA-MM-DD e CPF com 11 dígitos. */
+function fncCriteriosDigitados(filtros: Filtros): LookupCriteriosEnvio {
+  const wCriterios: LookupCriteriosEnvio = {};
+  if (filtros.texto.trim()) {
+    wCriterios.texto = filtros.texto.trim();
+  }
+  const wData = fncLimiteOuNulo(filtros.dt);
+  if (wData) {
+    wCriterios.dtNascto = `${wData.getFullYear()}-${fncDoisDigitos(wData.getMonth() + 1)}-${fncDoisDigitos(wData.getDate())}`;
+  }
+  if (filtros.cpf > 0) {
+    wCriterios.cpf = String(filtros.cpf).padStart(11, "0");
+  }
+  if (filtros.cnpj) {
+    wCriterios.cnpj = filtros.cnpj;
+  }
+  return wCriterios;
+}
+
 function Conteudo({
-  onFechar,
+  onCancelar,
+  refFiltros,
   onEscolher,
   definicao,
   tipoRefreshGrid,
@@ -99,7 +122,7 @@ function Conteudo({
   highlight,
   onLoadingChange,
   onErro,
-}: LookUpModalProps) {
+}: LookUpModalProps & { onCancelar: () => void; refFiltros: MutableRefObject<Filtros> }) {
   const wTemDt = !!definicao.colunaDtNascto;
   const wTemCpf = !!definicao.colunaCpf;
   const wTemCnpj = !!definicao.colunaCnpj;
@@ -186,6 +209,9 @@ function Conteudo({
   }
 
   const wAtuais: Filtros = { texto: wTexto, dt: wDt, cpf: wCpf, cnpj: wCnpj };
+  useEffect(() => {
+    refFiltros.current = { texto: wTexto, dt: wDt, cpf: wCpf, cnpj: wCnpj };
+  }, [refFiltros, wTexto, wDt, wCpf, wCnpj]);
 
   // O conteúdo é montado a cada abertura: é aqui que o modal já abre listando.
   useEffect(() => {
@@ -336,7 +362,7 @@ function Conteudo({
       )}
 
       <div className="cmp-lk-rodape">
-        <button type="button" className="cmp-botao cmp-lk-botao" onClick={onFechar}>
+        <button type="button" className="cmp-botao cmp-lk-botao" onClick={onCancelar}>
           Cancelar
         </button>
         <button

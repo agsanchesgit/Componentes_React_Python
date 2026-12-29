@@ -32,6 +32,7 @@ export function DataHoraField({
   placeholder = "DD/MM/AAAA HH:MI:SS",
   id,
   className,
+  mostrarDiaDaSemana = false,
 }: DataHoraFieldProps) {
   const wInputRef = useRef<HTMLInputElement>(null);
   const [wAberto, prcDefinirAberto] = useState(false);
@@ -78,10 +79,14 @@ export function DataHoraField({
       mascarar={(t) => fncAplicarPadrao(fncSomenteDigitos(t).slice(0, 14), "XX/XX/XXXX XX:XX:XX")}
       validar={fncValidar}
       onResolver={prcAoResolver}
-      sufixo={(t) => {
-        const wData = fncLerDataHora(t).data;
-        return wData ? fncDiaDaSemana(wData) : null;
-      }}
+      sufixo={
+        mostrarDiaDaSemana
+          ? (t) => {
+              const wData = fncLerDataHora(t).data;
+              return wData ? fncDiaDaSemana(wData) : null;
+            }
+          : undefined
+      }
       onF4={() => prcDefinirAberto(true)}
       acao={
         <Popover
