@@ -44,6 +44,7 @@ export type {
   LookupBase,
   LookupCodigo,
   LookupColunaGrid,
+  LookupCriteriosEnvio,
   LookupDefinicao,
   LookupEnabled,
   LookupLinha,
