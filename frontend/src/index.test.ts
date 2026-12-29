@@ -18,6 +18,7 @@ describe("API pública (index.ts)", () => {
         "GRID_MAX_LINHAS",
         "GridField",
         "LookUpField",
+      "LookupAcaoProvider",
         "MIN_DATE",
         "MmAaaaField",
         "TextCepField",
@@ -30,7 +31,8 @@ describe("API pública (index.ts)", () => {
   });
 
   it("os componentes são funções e as constantes têm o valor esperado", () => {
-    for (const wNome of ["Carregando", "CnpjField", "ComboField", "CpfField", "DataField", "DataHoraField", "GridField", "LookUpField", "MmAaaaField", "TextCepField", "TextEmailField", "TextNumericoField"] as const) {
+    for (const wNome of ["Carregando", "CnpjField", "ComboField", "CpfField", "DataField", "DataHoraField", "GridField", "LookUpField",
+      "LookupAcaoProvider", "MmAaaaField", "TextCepField", "TextEmailField", "TextNumericoField"] as const) {
       expect(typeof api[wNome]).toBe("function");
     }
     expect(api.GRID_MAX_LINHAS).toBe(3000);

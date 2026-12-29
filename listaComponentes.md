@@ -283,6 +283,7 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `mapaValores` | `Record<string, Record<string, string>>` | não | — | Tradução de siglas por coluna: `{ tp_situacao: { A: "Ativo", I: "Inativo" } }` (vale antes da máscara) |
 | `abrirAoMontar` | `boolean` | não | `false` | Já abre o modal de pesquisa quando o campo entra na tela (desde a 0.0.4) |
 | `onPesquisaCancelada` | `(filtros) => void` | não | — | Modal fechado sem escolher: recebe `{ texto?, dtNascto?, cpf?, cnpj? }` digitados (desde a 0.0.4) |
+| `LookupAcaoProvider` (provider) | `acao: (definicao) => { rotulo, renderizar } \| null` | não | — | Botão extra no rodapé da pesquisa, que abre um painel da aplicação dentro do modal (ex.: pré-cadastro) (desde a 0.0.5) |
 | `highlightDoTermoBuscado` | `boolean` | não | `false` | Marca no grid as palavras pesquisadas |
 | `larguraGridPx` | `number` | não | `1000` | Largura do modal (limitada à tela) |
 | `corFundoModal` | `string` | não | `rgb(255, 255, 255)` | Cor de fundo do modal |

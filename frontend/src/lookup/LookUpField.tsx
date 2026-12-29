@@ -270,6 +270,15 @@ export function LookUpField({
     prcEmitir(wCodigo, wDesc, escolhida, true);
   }
 
+  /** A ação do rodapé devolveu um código: busca a linha e seleciona, como numa escolha. */
+  function prcAoConcluirAcao(codigo: string | number): void {
+    const wNovoTexto = fncValorParaTexto(fncConverterCodigo(codigo, wTipo), wTipo);
+    prcDefinirAberto(false);
+    prcDefinirTexto(wNovoTexto);
+    prcDefinirEstado("VALIDANDO");
+    void prcConsultarCodigo(wNovoTexto, { bloqueia: true, refocar: false });
+  }
+
   const wExibido =
     !wFocado && mascaraCodigo && wEstado === "VALIDO" && wTexto
       ? FNC_FORMATA(wTipo === "NUMERO" ? Number(wTexto) : wTexto, mascaraCodigo)
@@ -338,6 +347,7 @@ export function LookUpField({
           onPesquisaCancelada?.(filtros);
         }}
         onEscolher={prcAoEscolher}
+        onConcluirAcao={prcAoConcluirAcao}
         focoAoFechar={wInputRef}
         definicao={definicao}
         titulo={tituloPesquisa}

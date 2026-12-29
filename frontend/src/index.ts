@@ -37,6 +37,8 @@ export { GRID_MAX_LINHAS } from "./grid/grid";
 export type { GridAcao, GridColuna, GridFieldProps, GridLinha, GridOrdem, GridTipo } from "./grid/grid.types";
 
 export { LookUpField } from "./lookup/LookUpField";
+export { LookupAcaoProvider } from "./lookup/acaoPesquisa";
+export type { AcaoDaPesquisa, ContextoAcaoPesquisa, ObterAcaoDaPesquisa } from "./lookup/acaoPesquisa";
 export type {
   LookUpFieldProps,
   LookUpResultado,

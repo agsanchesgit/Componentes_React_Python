@@ -7,6 +7,7 @@ import type { CampoResultado } from "../campos/campos.types";
 import { fncLimiteOuNulo } from "../campos/datas";
 import { MIN_DATE } from "../formata/formata";
 import { Dialogo } from "../ui/Dialogo";
+import { useAcaoDaPesquisa } from "./acaoPesquisa";
 import { LookUpGrid } from "./LookUpGrid";
 import { fncMensagemDoErro } from "./lookup.api";
 import type {
@@ -37,6 +38,8 @@ interface LookUpModalProps {
   aberto: boolean;
   onFechar: (filtros: LookupCriteriosEnvio) => void;
   onEscolher: (linha: LookupLinha) => void;
+  /** A ação do rodapé terminou com um código para o campo. */
+  onConcluirAcao: (codigo: string | number) => void;
   /** Devolve o foco ao campo Código quando o modal fecha. */
   focoAoFechar: RefObject<HTMLInputElement | null>;
   definicao: LookupDefinicao;
@@ -57,10 +60,12 @@ export function LookUpModal(props: LookUpModalProps) {
   // O que está nos filtros agora, para devolver a quem fecha sem escolher (Cancelar, × ou Esc).
   const wRefFiltros = useRef<Filtros>({ texto: "", dt: MIN_DATE, cpf: 0, cnpj: "" });
   const prcFechar = () => props.onFechar(fncCriteriosDigitados(wRefFiltros.current));
+  // Com o painel da ação aberto, Esc e clique no fundo são dele.
+  const wRefAoFecharAcao = useRef<(() => void) | null>(null);
   return (
     <Dialogo
       aberto={props.aberto}
-      aoFechar={prcFechar}
+      aoFechar={() => (wRefAoFecharAcao.current ?? prcFechar)()}
       titulo={props.titulo}
       // largura e cor vêm das props; o max-width limita à tela
       estilo={{ width: props.larguraGridPx, maxWidth: "calc(100vw - 2rem)", backgroundColor: props.corFundoModal }}
@@ -71,7 +76,7 @@ export function LookUpModal(props: LookUpModalProps) {
       aoFecharFoco={() => props.focoAoFechar.current?.focus()}
     >
       {/* o conteúdo só existe aberto: cada abertura começa em branco */}
-      <Conteudo {...props} onCancelar={prcFechar} refFiltros={wRefFiltros} />
+      <Conteudo {...props} onCancelar={prcFechar} refFiltros={wRefFiltros} refAoFecharAcao={wRefAoFecharAcao} />
     </Dialogo>
   );
 }
@@ -112,6 +117,8 @@ function fncCriteriosDigitados(filtros: Filtros): LookupCriteriosEnvio {
 function Conteudo({
   onCancelar,
   refFiltros,
+  refAoFecharAcao,
+  onConcluirAcao,
   onEscolher,
   definicao,
   tipoRefreshGrid,
@@ -122,7 +129,11 @@ function Conteudo({
   highlight,
   onLoadingChange,
   onErro,
-}: LookUpModalProps & { onCancelar: () => void; refFiltros: MutableRefObject<Filtros> }) {
+}: LookUpModalProps & {
+  onCancelar: () => void;
+  refFiltros: MutableRefObject<Filtros>;
+  refAoFecharAcao: MutableRefObject<(() => void) | null>;
+}) {
   const wTemDt = !!definicao.colunaDtNascto;
   const wTemCpf = !!definicao.colunaCpf;
   const wTemCnpj = !!definicao.colunaCnpj;
@@ -142,6 +153,9 @@ function Conteudo({
   const [wCarregando, prcDefinirCarregando] = useState(false);
 
   const wRefTexto = useRef<HTMLInputElement>(null);
+  const wAcao = useAcaoDaPesquisa(definicao);
+  // Os filtros no momento em que o botão da ação foi clicado; null = a pesquisa está na tela.
+  const [wNaAcao, prcDefinirNaAcao] = useState<LookupCriteriosEnvio | null>(null);
   const wSequencia = useRef(0);
   const wDebounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -298,8 +312,31 @@ function Conteudo({
 
   const wLinhas = wResposta?.linhas ?? [];
 
+  function prcVoltarDaAcao(): void {
+    refAoFecharAcao.current = null;
+    prcDefinirNaAcao(null);
+    setTimeout(() => wRefTexto.current?.focus(), 0);
+  }
+
   return (
-    <div className="cmp-lk-conteudo" onKeyDown={prcAoTeclar}>
+    <>
+    {wNaAcao && wAcao && (
+      <div className="cmp-lk-conteudo">
+        {wAcao.renderizar({
+          filtros: wNaAcao,
+          concluir: (codigo) => {
+            refAoFecharAcao.current = null;
+            onConcluirAcao(codigo);
+          },
+          voltar: prcVoltarDaAcao,
+          definirAoFechar: (aoFechar) => {
+            refAoFecharAcao.current = aoFechar ?? prcVoltarDaAcao;
+          },
+        })}
+      </div>
+    )}
+    {/* a pesquisa fica montada, para voltar como estava */}
+    <div className="cmp-lk-conteudo" style={wNaAcao ? { display: "none" } : undefined} onKeyDown={prcAoTeclar}>
       {/* filtros extras: uma única linha; cada campo tem a largura própria do seu componente */}
       {(wTemDt || wTemCpf || wTemCnpj) && (
         <div data-filtros="" className="cmp-lk-filtros">
@@ -362,6 +399,18 @@ function Conteudo({
       )}
 
       <div className="cmp-lk-rodape">
+        {wAcao && (
+          <button
+            type="button"
+            className="cmp-botao cmp-botao-primario cmp-lk-botao cmp-lk-botao-acao"
+            onClick={() => {
+              refAoFecharAcao.current = prcVoltarDaAcao;
+              prcDefinirNaAcao(fncCriteriosDigitados(refFiltros.current));
+            }}
+          >
+            {wAcao.rotulo}
+          </button>
+        )}
         <button type="button" className="cmp-botao cmp-lk-botao" onClick={onCancelar}>
           Cancelar
         </button>
@@ -375,5 +424,6 @@ function Conteudo({
         </button>
       </div>
     </div>
+    </>
   );
 }
