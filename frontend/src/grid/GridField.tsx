@@ -334,8 +334,9 @@ export function GridField({
                     )}
                     {colunas.map((coluna) => {
                       const wTexto = fncTextoDaCelula(linha, coluna);
-                      const wConteudo =
-                        coluna.aoClicar && wTexto ? (
+                      const wConteudo = coluna.renderizar ? (
+                          coluna.renderizar(linha)
+                        ) : coluna.aoClicar && wTexto ? (
                           <button
                             type="button"
                             className="cmp-grid-link"

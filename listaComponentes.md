@@ -243,6 +243,7 @@ Ordenação no cliente em várias colunas, paginação, detalhe expansível, aç
 | `colunaOrdenar` | `string` | não | Propriedade usada para ordenar no lugar da própria coluna (exibe `MM/AAAA`, ordena por `AAAAMM`) |
 | `alinhamento` | `"esquerda" \| "centro" \| "direita"` | não | Padrão: número à direita; data/dataHora/competência/lógico ao centro; texto à esquerda |
 | `aoClicar` | `(linha) => void` | não | A célula vira link; o clique chama a função (não aciona a linha). Célula vazia não vira link |
+| `renderizar` | `(linha) => ReactNode` | não | Conteúdo próprio da célula, no lugar do texto; ordena pelo valor da linha (desde a 0.0.6) |
 
 ### `GridAcao`
 

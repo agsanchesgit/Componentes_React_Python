@@ -20,6 +20,8 @@ export interface GridColuna {
   alinhamento?: "esquerda" | "centro" | "direita";
   /** Exibe o texto da célula como link; o clique chama esta função com a linha. Célula vazia não vira link. */
   aoClicar?: (linha: GridLinha) => void;
+  /** Conteúdo próprio da célula (ex.: etiqueta colorida), no lugar do texto. A ordenação continua pelo valor da linha. */
+  renderizar?: (linha: GridLinha) => ReactNode;
 }
 
 /** Botão de ação no fim de cada linha (ex.: manutenção, cancelar). */
