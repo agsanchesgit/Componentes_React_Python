@@ -272,6 +272,45 @@ describe("GridField", () => {
     expect(wLinha.style.backgroundColor).toBe("rgb(253, 226, 226)");
   });
 
+  it("corLinhaSelecionada e corTextoLinhaSelecionada definem as variáveis só na linha selecionada", async () => {
+    const wUsuario = userEvent.setup();
+    render(
+      <GridField colunas={colunas} cabecalhos={cabecalhos} dados={dados} linhasPorPagina={10} corLinhaSelecionada="#fde68a" corTextoLinhaSelecionada="#111111" />,
+    );
+    const fncLinha = (nome: string) => screen.getByText(nome).closest("tr") as HTMLElement;
+    expect(fncLinha("bia").style.getPropertyValue("--cmp-cor-linha-selecionada")).toBe("#fde68a");
+    expect(fncLinha("bia").style.getPropertyValue("--cmp-cor-linha-selecionada-texto")).toBe("#111111");
+    expect(fncLinha("Ana").getAttribute("style")).toBeNull();
+
+    await wUsuario.click(screen.getByText("Ana"));
+    expect(fncLinha("Ana").style.getPropertyValue("--cmp-cor-linha-selecionada")).toBe("#fde68a");
+    expect(fncLinha("bia").style.length).toBe(0);
+  });
+
+  it("sem as props de seleção não acrescenta estilo", () => {
+    render(<GridField colunas={colunas} cabecalhos={cabecalhos} dados={dados} linhasPorPagina={10} />);
+    const wLinha = screen.getByText("bia").closest("tr") as HTMLElement;
+    expect(wLinha.getAttribute("data-selecionada")).toBe("true");
+    expect(wLinha.getAttribute("style")).toBeNull();
+  });
+
+  it("linha com corLinha mantém a cor própria ao ser selecionada e é marcada para o texto não mudar", () => {
+    render(
+      <GridField
+        colunas={colunas}
+        cabecalhos={cabecalhos}
+        dados={dados}
+        linhasPorPagina={10}
+        corLinha={(l) => (l.NOME === "bia" ? "#fde2e2" : undefined)}
+        corLinhaSelecionada="#000000"
+      />,
+    );
+    const wLinha = screen.getByText("bia").closest("tr") as HTMLElement;
+    expect(wLinha.style.backgroundColor).toBe("rgb(253, 226, 226)");
+    expect(wLinha.getAttribute("data-cor-propria")).toBe("true");
+    expect(screen.getByText("Ana").closest("tr")?.getAttribute("data-cor-propria")).toBeNull();
+  });
+
   it("PageDown e PageUp trocam de página", async () => {
     const wUsuario = userEvent.setup();
     render(<GridField colunas={colunas} cabecalhos={cabecalhos} dados={dados} linhasPorPagina={2} />);

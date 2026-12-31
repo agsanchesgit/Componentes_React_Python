@@ -73,6 +73,7 @@ A instância HTTP (`minhaApi`) é a do seu projeto (axios etc.) e deve ter a `ba
 | `highlightDoTermoBuscado` | `false` | Marca no grid as palavras pesquisadas |
 | `larguraGridPx` | 1000 | Largura do modal (limitada à tela) |
 | `corFundoModal` | branco | Cor de fundo do modal |
+| `corLinhaSelecionada`, `corTextoLinhaSelecionada` | variáveis `--cmp-cor-linha-selecionada` e `-texto` | Fundo e texto da linha selecionada na pesquisa. Sem prop nem variável: cor de foco e branco. Com fundo claro, informe também o texto |
 | `criarCacheNoClient` | `false` | Cache em memória por instância (10 min) das consultas idênticas |
 | `debugMode` | `false` | Chama `/validacao` uma vez (avisa inconsistências no `console.warn`) e loga cada chamada no `console.debug` |
 | `onLoadingChange` | — | `(carregando) => void` |

@@ -44,6 +44,8 @@ export function LookUpField({
   highlightDoTermoBuscado = false,
   larguraGridPx = 1000,
   corFundoModal = "rgb(255, 255, 255)",
+  corLinhaSelecionada,
+  corTextoLinhaSelecionada,
   criarCacheNoClient = false,
   debugMode = false,
   onLoadingChange,
@@ -359,6 +361,8 @@ export function LookUpField({
         highlight={highlightDoTermoBuscado}
         larguraGridPx={larguraGridPx}
         corFundoModal={corFundoModal}
+        corLinhaSelecionada={corLinhaSelecionada}
+        corTextoLinhaSelecionada={corTextoLinhaSelecionada}
         onLoadingChange={onLoadingChange}
         onErro={onErro}
       />

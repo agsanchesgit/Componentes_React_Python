@@ -103,6 +103,10 @@ export interface LookUpFieldProps {
   larguraGridPx?: number;
   /** Cor de fundo do modal (qualquer cor CSS). Padrão: branco, rgb(255,255,255). */
   corFundoModal?: string;
+  /** Cor de fundo da linha selecionada na pesquisa. Padrão: a variável --cmp-cor-linha-selecionada ou a cor de foco. */
+  corLinhaSelecionada?: string;
+  /** Cor do texto dessa linha. Padrão: a variável --cmp-cor-linha-selecionada-texto ou branco. */
+  corTextoLinhaSelecionada?: string;
   criarCacheNoClient?: boolean;
   debugMode?: boolean;
 

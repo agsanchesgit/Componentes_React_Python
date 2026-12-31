@@ -651,3 +651,26 @@ describe("LookUpField: filtros extras do modal", () => {
     expect(within(fncModal()).queryAllByRole("dialog").length).toBe(0);
   });
 });
+
+describe("LookUpField: cor da linha selecionada", () => {
+  async function fncAbrirEListar(sobrescrever: PropsParciais): Promise<HTMLElement[]> {
+    const wUsuario = userEvent.setup();
+    fncRenderizar(criarApiFalsa(), { definicao: { ...DEFINICAO, pesquisarAoAbrir: true }, ...sobrescrever });
+    await wUsuario.click(screen.getByRole("button", { name: "Pesquisar" }));
+    await waitFor(() => expect(within(fncModal()).getByText("ANA SOUZA")).toBeTruthy());
+    return within(fncModal()).getAllByRole("row").slice(1);
+  }
+
+  it("as props definem as variáveis só na linha selecionada da janela de pesquisa", async () => {
+    const [wPrimeira, wSegunda] = await fncAbrirEListar({ corLinhaSelecionada: "#fde68a", corTextoLinhaSelecionada: "#111111" });
+    expect(wPrimeira.style.getPropertyValue("--cmp-cor-linha-selecionada")).toBe("#fde68a");
+    expect(wPrimeira.style.getPropertyValue("--cmp-cor-linha-selecionada-texto")).toBe("#111111");
+    expect(wSegunda.getAttribute("style")).toBeNull();
+  });
+
+  it("sem as props não acrescenta estilo à linha selecionada", async () => {
+    const [wPrimeira] = await fncAbrirEListar({});
+    expect(wPrimeira.getAttribute("data-selecionada")).toBe("true");
+    expect(wPrimeira.getAttribute("style")).toBeNull();
+  });
+});

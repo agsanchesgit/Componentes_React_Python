@@ -32,6 +32,14 @@ Verifique, **nesta ordem**, e só faça o que faltar:
    - Não está: peça ao analista o caminho do `.tgz` (gerado com `npm pack` na pasta `frontend` da biblioteca) **ou** gere-o (`cd D:\Componentes_React_Python\frontend && npm pack --pack-destination <pasta>`) e instale (`npm install <caminho>.tgz`). Veja `.claude/docs/manuais/Manual_Instalacao.md` §1.
    - React/ReactDOM >= 18 são `peerDependencies`: o projeto já deve ter.
 2. **CSS importado uma vez?** No ponto de entrada (`main.tsx`/layout raiz): `import "@componentes/react/estilos.css";`. Se o projeto tem tema próprio, sobrescreva as variáveis `--cmp-*` **depois** desse import (nunca edite o CSS da biblioteca).
+   - **Linha selecionada** (0.0.8 ou posterior), no `GridField` e na pesquisa do `LookUpField`: duas variáveis opcionais. Declare-as em `:root` (a janela de pesquisa é montada no `body` e não herda de um contêiner da tela) e informe **as duas juntas**: na pesquisa o texto padrão é branco, ilegível sobre fundo claro.
+     ```css
+     :root {
+       --cmp-cor-linha-selecionada: #dbeafe;       /* fundo */
+       --cmp-cor-linha-selecionada-texto: #1f2328; /* texto */
+     }
+     ```
+     Para um só componente, use as props `corLinhaSelecionada` e `corTextoLinhaSelecionada`, que têm prioridade sobre as variáveis. Linhas com `corLinha` mantêm a própria cor.
 3. **`ComponentesProvider` montado?** Obrigatório para o `LookUpField`; monte sempre, **uma vez**, perto da raiz:
    ```tsx
    <ComponentesProvider api={api}> <App /> </ComponentesProvider>

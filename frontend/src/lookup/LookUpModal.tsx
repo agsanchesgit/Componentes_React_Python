@@ -52,6 +52,8 @@ interface LookUpModalProps {
   highlight: boolean;
   larguraGridPx: number;
   corFundoModal: string;
+  corLinhaSelecionada?: string;
+  corTextoLinhaSelecionada?: string;
   onLoadingChange?: (loading: boolean) => void;
   onErro?: (erro: unknown) => void;
 }
@@ -127,6 +129,8 @@ function Conteudo({
   mascaraGrid,
   mapaValores,
   highlight,
+  corLinhaSelecionada,
+  corTextoLinhaSelecionada,
   onLoadingChange,
   onErro,
 }: LookUpModalProps & {
@@ -392,6 +396,8 @@ function Conteudo({
           mascaraGrid={mascaraGrid}
           mapaValores={mapaValores}
           termo={highlight ? wTermo : ""}
+          corLinhaSelecionada={corLinhaSelecionada}
+          corTextoLinhaSelecionada={corTextoLinhaSelecionada}
         />
       )}
 

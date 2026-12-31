@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 
+import { fncEstiloDaSelecao } from "../corSelecao";
 import type { LookupColunaGrid, LookupLinha, LookupMascaraGrid } from "./lookup.types";
 import { fncAlinhamentoDaColuna, fncTextoDaCelula, fncTrechosComDestaque, type Alinhamento } from "./lookup.utils";
 
@@ -19,6 +20,8 @@ interface LookUpGridProps {
   mapaValores?: Record<string, Record<string, string>>;
   /** Termo para o highlight; vazio desliga. */
   termo?: string;
+  corLinhaSelecionada?: string;
+  corTextoLinhaSelecionada?: string;
 }
 
 /** Tabela do modal. A navegação por teclado (↑/↓/Enter) é feita pelo modal; aqui só o mouse. */
@@ -31,6 +34,8 @@ export function LookUpGrid({
   mascaraGrid,
   mapaValores,
   termo = "",
+  corLinhaSelecionada,
+  corTextoLinhaSelecionada,
 }: LookUpGridProps) {
   const wLinhaRef = useRef<HTMLTableRowElement | null>(null);
   const wAlinhamentos = useMemo(
@@ -61,6 +66,7 @@ export function LookUpGrid({
               ref={indice === selecionada ? wLinhaRef : undefined}
               aria-selected={indice === selecionada}
               data-selecionada={indice === selecionada ? "true" : undefined}
+              style={indice === selecionada ? fncEstiloDaSelecao(corLinhaSelecionada, corTextoLinhaSelecionada) : undefined}
               onClick={() => onSelecionar(indice)}
               onDoubleClick={() => onEscolher(linha)}
             >

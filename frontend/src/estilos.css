@@ -159,7 +159,12 @@
 .cmp-grid-td:last-child { border-right: 0; }
 .cmp-grid-linha { cursor: default; }
 .cmp-grid-linha:hover { background: color-mix(in srgb, var(--cmp-cor-desabilitado) 70%, transparent); }
-.cmp-grid-linha[data-selecionada="true"] { background: color-mix(in srgb, var(--cmp-cor-foco) 16%, transparent); }
+/* Linha selecionada (grid e pesquisa do lookup): --cmp-cor-linha-selecionada e --cmp-cor-linha-selecionada-texto são
+   opcionais e não são declaradas em :root, para o fallback de cada var() valer. */
+.cmp-grid-linha[data-selecionada="true"] { background: var(--cmp-cor-linha-selecionada, color-mix(in srgb, var(--cmp-cor-foco) 16%, transparent)); }
+/* Com cor própria (corLinha) o fundo não muda na seleção, então o texto também não. */
+.cmp-grid-linha[data-selecionada="true"]:not([data-cor-propria]) { color: var(--cmp-cor-linha-selecionada-texto, inherit); }
+.cmp-grid-linha[data-selecionada="true"]:not([data-cor-propria]) .cmp-grid-link { color: var(--cmp-cor-linha-selecionada-texto, var(--cmp-cor-foco)); }
 .cmp-grid-direita { text-align: right; }
 .cmp-grid-centro { text-align: center; }
 .cmp-grid-esquerda { text-align: left; }
@@ -171,6 +176,10 @@
 .cmp-grid-td-acoes { padding: 4px 8px; text-align: center; white-space: nowrap; }
 .cmp-grid-acao { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin: 0 2px; padding: 0; color: inherit; background: transparent; border: 0; border-radius: var(--cmp-raio); cursor: pointer; }
 .cmp-grid-acao:hover { background: var(--cmp-cor-desabilitado); }
+/* Botões com fundo claro dentro da linha selecionada não herdam a cor do texto dela. O :where() mantém a
+   especificidade baixa, para a classe da ação (GridAcao.className) continuar mandando na cor do ícone. */
+:where(.cmp-grid-linha[data-selecionada="true"]) .cmp-grid-acao:where(:hover) { color: var(--cmp-cor-texto); }
+.cmp-grid-linha[data-selecionada="true"] .cmp-grid-botao-detalhe { color: var(--cmp-cor-texto); }
 .cmp-grid-td-conteudo-detalhe { padding: 0; background: color-mix(in srgb, var(--cmp-cor-desabilitado) 50%, transparent); border-top: 1px solid var(--cmp-cor-borda); }
 .cmp-grid-conteudo-detalhe { padding: 8px 8px 8px 40px; }
 .cmp-grid-vazio { text-align: center; opacity: 0.65; }
@@ -199,7 +208,7 @@
 .cmp-lk-tabela td { padding: 6px 8px; overflow-wrap: anywhere; border-top: 1px solid var(--cmp-cor-borda); }
 .cmp-lk-tabela tbody tr { cursor: pointer; }
 .cmp-lk-tabela tbody tr:hover { background: color-mix(in srgb, var(--cmp-cor-desabilitado) 70%, transparent); }
-.cmp-lk-tabela tbody tr[data-selecionada="true"] { background: var(--cmp-cor-foco); color: #fff; font-weight: 500; }
+.cmp-lk-tabela tbody tr[data-selecionada="true"] { background: var(--cmp-cor-linha-selecionada, var(--cmp-cor-foco)); color: var(--cmp-cor-linha-selecionada-texto, #fff); font-weight: 500; }
 .cmp-destaque { padding: 0 2px; color: inherit; background: #fef08a; border-radius: 2px; }
 .cmp-lk-tabela tr[data-selecionada="true"] .cmp-destaque { color: #1f2328; }
 .cmp-lk-codigo { width: 9rem; flex-shrink: 0; }

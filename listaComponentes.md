@@ -223,7 +223,9 @@ Ordenação no cliente em várias colunas, paginação, detalhe expansível, aç
 | `temDetalhe` | `(linha) => boolean` | não | todas | Decide quais linhas têm detalhe (as demais ficam com o botão desabilitado) |
 | `detalheAberto` | `boolean` | não | `false` | Abre (`true`) todos os detalhes ao carregar `dados` e ao mudar o valor |
 | `acoes` | `GridAcao[]` | não | — | Botões no fim da linha, coluna "Ações" (não ordena, não entra no JSON dos eventos) |
-| `corLinha` | `(linha) => string \| undefined` | não | — | Cor de fundo CSS da linha (`"#fde2e2"`) |
+| `corLinha` | `(linha) => string \| undefined` | não | — | Cor de fundo CSS da linha (`"#fde2e2"`). Vence a cor da seleção |
+| `corLinhaSelecionada` | `string` | não | `--cmp-cor-linha-selecionada`, senão tom claro da cor de foco | Cor de fundo CSS da linha selecionada (desde a 0.0.8) |
+| `corTextoLinhaSelecionada` | `string` | não | `--cmp-cor-linha-selecionada-texto`, senão a cor normal | Cor do texto da linha selecionada, links inclusive; não vale nas linhas com `corLinha` (desde a 0.0.8) |
 | `fonteRodape` | `string` | não | `0.75rem` | Tamanho da fonte do rodapé (contagem e paginação) |
 | `corPrimeira` | `string` | não | `rgb(0,0,255)` | Cor do cabeçalho da 1ª coluna da ordem |
 | `corDemais` | `string` | não | `rgb(0,0,225)` | Cor do cabeçalho das demais colunas da ordem |
@@ -287,6 +289,8 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `highlightDoTermoBuscado` | `boolean` | não | `false` | Marca no grid as palavras pesquisadas |
 | `larguraGridPx` | `number` | não | `1000` | Largura do modal (limitada à tela) |
 | `corFundoModal` | `string` | não | `rgb(255, 255, 255)` | Cor de fundo do modal |
+| `corLinhaSelecionada` | `string` | não | `--cmp-cor-linha-selecionada`, senão a cor de foco | Cor de fundo da linha selecionada na pesquisa (desde a 0.0.8). **Com cor clara, informe também o texto** |
+| `corTextoLinhaSelecionada` | `string` | não | `--cmp-cor-linha-selecionada-texto`, senão branco | Cor do texto dessa linha (desde a 0.0.8). O trecho destacado da pesquisa continua escuro sobre amarelo |
 | `criarCacheNoClient` | `boolean` | não | `false` | Cache em memória (10 min) das consultas idênticas |
 | `debugMode` | `boolean` | não | `false` | Chama `/validacao` uma vez (avisa inconsistências no console) e loga cada chamada |
 | `onLoadingChange` | `(carregando: boolean) => void` | não | — | Início/fim das consultas |

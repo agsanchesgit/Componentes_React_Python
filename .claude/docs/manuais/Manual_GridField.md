@@ -48,7 +48,8 @@ Valores vazios de data (`null`, `""`, `0001-01-01...`, `MIN_DATE`) aparecem em b
 | `ordenavel` | `true` | `false`: cabeçalho cinza, sem ordenar |
 | `manterOrdem` | `false` | Trocar `dados` mantém ordenação e página (padrão: reinicia) |
 | `posicionarEm(linha)` | — | Ao trocar `dados`, põe o cursor na 1ª linha que satisfaz (na ordem atual) e vai à página dela; sem isso ou sem achar, 1ª linha |
-| `corLinha(linha)` | — | Cor de fundo CSS da linha |
+| `corLinha(linha)` | — | Cor de fundo CSS da linha; vence a cor da seleção |
+| `corLinhaSelecionada`, `corTextoLinhaSelecionada` | variáveis `--cmp-cor-linha-selecionada` e `-texto` | Fundo e texto da linha selecionada. Sem prop nem variável: tom claro da cor de foco e texto normal. O texto não vale nas linhas com `corLinha` |
 | `fonteRodape` | `0.75rem` | Tamanho da fonte do rodapé |
 | `corPrimeira`, `corDemais`, `corForaDaOrdem`, `corNaoOrdenavel` | azuis / cinza | Cores do cabeçalho |
 | `className` | — | Classe extra no contêiner |

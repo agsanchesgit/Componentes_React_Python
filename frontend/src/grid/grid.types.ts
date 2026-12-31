@@ -75,6 +75,10 @@ export interface GridFieldProps {
   onLinhaContexto?: (linha: GridLinha) => void;
   /** Cor de fundo CSS da linha (ex.: "#fde2e2"); vazio ou indefinido: sem cor. */
   corLinha?: (linha: GridLinha) => string | undefined;
+  /** Cor de fundo CSS da linha selecionada. Padrão: a variável --cmp-cor-linha-selecionada ou um tom claro da cor de foco. */
+  corLinhaSelecionada?: string;
+  /** Cor do texto da linha selecionada. Padrão: a variável --cmp-cor-linha-selecionada-texto ou a cor normal do grid. */
+  corTextoLinhaSelecionada?: string;
   /** Com true, trocar `dados` mantém a ordenação e a página escolhidas pelo usuário (padrão false: reinicia). */
   manterOrdem?: boolean;
   /** Tamanho da fonte do rodapé (contagem de linhas e paginação), em CSS: "1.2rem". Padrão: 0,75rem. */

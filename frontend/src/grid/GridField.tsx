@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
+import { fncEstiloDaSelecao } from "../corSelecao";
 import { FNC_FORMATA } from "../formata/formata";
 import {
   GRID_MAX_LINHAS,
@@ -76,6 +77,8 @@ export function GridField({
   acoes,
   onLinhaContexto,
   corLinha,
+  corLinhaSelecionada,
+  corTextoLinhaSelecionada,
   manterOrdem = false,
   fonteRodape,
   corPrimeira = "rgb(0,0,255)",
@@ -299,13 +302,16 @@ export function GridField({
               const wHabilitado = fncComDetalhe(linha);
               const wAberta = wHabilitado && wAbertas.has(linha);
               const wCorDaLinha = corLinha?.(linha);
+              // As variáveis vão só na linha selecionada: um grid dentro do detalhe não as herda.
+              const wEstiloDaSelecao = indice === wAtual ? fncEstiloDaSelecao(corLinhaSelecionada, corTextoLinhaSelecionada) : undefined;
               return (
                 <Fragment key={indice}>
                   <tr
                     ref={indice === wAtual ? wLinhaRef : undefined}
                     data-selecionada={indice === wAtual ? "true" : undefined}
                     className="cmp-grid-linha"
-                    style={wCorDaLinha ? { backgroundColor: wCorDaLinha } : undefined}
+                    data-cor-propria={wCorDaLinha ? "true" : undefined}
+                    style={wCorDaLinha ? { ...wEstiloDaSelecao, backgroundColor: wCorDaLinha } : wEstiloDaSelecao}
                     onClick={() => prcDefinirAtual(indice)}
                     onDoubleClick={() => prcAcionar(linha)}
                     onContextMenu={
