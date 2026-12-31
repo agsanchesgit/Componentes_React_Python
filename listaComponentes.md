@@ -284,7 +284,6 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `mapaValores` | `Record<string, Record<string, string>>` | não | — | Tradução de siglas por coluna: `{ tp_situacao: { A: "Ativo", I: "Inativo" } }` (vale antes da máscara) |
 | `abrirAoMontar` | `boolean` | não | `false` | Já abre o modal de pesquisa quando o campo entra na tela (desde a 0.0.4) |
 | `onPesquisaCancelada` | `(filtros) => void` | não | — | Modal fechado sem escolher: recebe `{ texto?, dtNascto?, cpf?, cnpj? }` digitados (desde a 0.0.4) |
-| `LookupAcaoProvider` (provider) | `acao: (definicao) => { rotulo, renderizar } \| null` | não | — | Botão extra no rodapé da pesquisa, que abre um painel da aplicação dentro do modal (ex.: pré-cadastro) (desde a 0.0.5) |
 | `highlightDoTermoBuscado` | `boolean` | não | `false` | Marca no grid as palavras pesquisadas |
 | `larguraGridPx` | `number` | não | `1000` | Largura do modal (limitada à tela) |
 | `corFundoModal` | `string` | não | `rgb(255, 255, 255)` | Cor de fundo do modal |
@@ -293,6 +292,25 @@ Campo Código + Descrição (somente leitura) + botão `...`. A configuração d
 | `onLoadingChange` | `(carregando: boolean) => void` | não | — | Início/fim das consultas |
 | `onErro` | `(erro: unknown) => void` | não | — | Erro de consulta (a mensagem já aparece no campo; use para log/toast) |
 | `id`, `className` | `string` | não | — | Id do campo Código; classe extra |
+
+### `LookupAcaoProvider` — botões extras na pesquisa (desde a 0.0.5)
+
+Não é prop do campo: é um provider que envolve a tela (ou o sistema) e vale para todos os `LookUpField` abaixo dele. Cada botão fica no rodapé do modal e troca a pesquisa por um painel da aplicação (ex.: pré-cadastro).
+
+| Parâmetro | Tipo | Obrig. | Explicação |
+|---|---|---|---|
+| `acao` | `(definicao) => AcaoDaPesquisa \| AcaoDaPesquisa[] \| null` | sim | Decide, pela definição, os botões daquela pesquisa. Uma ação = um botão; lista = um botão para cada, na ordem (desde a 0.0.7); `null` ou `[]` = nenhum |
+
+`AcaoDaPesquisa`: `{ rotulo, renderizar }`. O `rotulo` é o texto do botão e identifica a ação (com mais de uma, não repita). `renderizar(contexto)` devolve o painel da ação clicada.
+
+| `contexto` | Explicação |
+|---|---|
+| `filtros` | `{ texto?, dtNascto?, cpf?, cnpj? }` digitados na pesquisa |
+| `concluir(codigo)` | Fecha a pesquisa e seleciona o código no campo |
+| `voltar()` | Volta para a pesquisa, como estava |
+| `definirAoFechar(fn)` | O que Esc e o clique no fundo fazem com o painel aberto; sem isto, voltam para a pesquisa |
+
+Um provider dentro de outro **substitui** o de fora (não soma): quem precisa de dois botões devolve a lista no mesmo `acao`. Não use `<form>` no painel.
 
 ### `LookUpResultado` (entregue ao `onChange`)
 

@@ -191,7 +191,7 @@
 .cmp-lk-aviso { margin: 0; opacity: 0.7; }
 .cmp-lk-aviso-pequeno { font-size: 0.85em; }
 .cmp-lk-rodape { display: flex; justify-content: flex-end; gap: 8px; }
-.cmp-lk-botao-acao { margin-right: auto; }
+.cmp-lk-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
 .cmp-lk-grid { max-height: 20rem; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--cmp-cor-borda); border-radius: var(--cmp-raio); }
 .cmp-lk-tabela { width: 100%; border-collapse: collapse; }
 .cmp-lk-tabela thead { position: sticky; top: 0; background: var(--cmp-cor-desabilitado); }

@@ -200,6 +200,22 @@ Igual ao C.3, com `Date` completo (data **e** hora, sempre com segundos). Difere
 5. Valor inicial na edição: passe o código; a descrição é buscada sozinha (sem disparar `onChange`).
 6. No submit: `valido === false` (código digitado inexistente) ou `obrigatorioPendente` impedem o envio.
 7. `baseURL` da instância HTTP + `prefix` do backend devem bater (`POST {baseURL}Lookup/...`); senão 404 (use `caminhoLookup` no Provider se o prefixo for outro).
+**Botões extras na pesquisa** (ex.: "Novo cadastro", pré-cadastro): envolva a tela em `LookupAcaoProvider`. Para **um** botão, `acao` devolve `{ rotulo, renderizar }`; para **vários** (0.0.7 ou posterior), devolve uma lista, na ordem em que os botões aparecem:
+```tsx
+const acao = useCallback(
+  (definicao: LookupDefinicao) =>
+    definicao.nomeTabela === "pessoas"
+      ? [
+          { rotulo: "NOVO CADASTRO", renderizar: (ctx: ContextoAcaoPesquisa) => <Cadastro {...ctx} /> },
+          { rotulo: "PRÉ-CADASTRO", renderizar: (ctx: ContextoAcaoPesquisa) => <PreCadastro {...ctx} /> },
+        ]
+      : null,
+  [],
+);
+<LookupAcaoProvider acao={acao}> ... </LookupAcaoProvider>
+```
+O painel chama `ctx.concluir(codigo)` ao gravar e `ctx.voltar()` ao desistir. Rótulos diferentes entre si; um provider dentro de outro substitui o de fora (não soma). Parâmetros no `listaComponentes.md`.
+
 **Armadilhas:** `0` num campo `TEXTO` não é vazio; definição recriada a cada render (é estabilizada internamente, mas mantenha constante); modal usa ids fixos `lk-*` (um modal por vez); o toast global de erro do projeto deve respeitar `skipGlobalErrorToast`.
 **Conferir:** `Manual_LookUpField.md`; digite um código inexistente (bloqueia), um existente (descrição aparece), F4, pesquisa por texto e por CPF.
 

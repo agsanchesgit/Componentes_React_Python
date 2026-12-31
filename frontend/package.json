@@ -1,6 +1,6 @@
 {
   "name": "@componentes/react",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Componentes React reutilizáveis (campos, grid, lookup)",
   "type": "module",
   "sideEffects": [

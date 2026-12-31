@@ -153,9 +153,10 @@ function Conteudo({
   const [wCarregando, prcDefinirCarregando] = useState(false);
 
   const wRefTexto = useRef<HTMLInputElement>(null);
-  const wAcao = useAcaoDaPesquisa(definicao);
-  // Os filtros no momento em que o botão da ação foi clicado; null = a pesquisa está na tela.
-  const [wNaAcao, prcDefinirNaAcao] = useState<LookupCriteriosEnvio | null>(null);
+  const wAcoes = useAcaoDaPesquisa(definicao);
+  // Qual botão foi clicado e os filtros naquele momento; null = a pesquisa está na tela.
+  const [wNaAcao, prcDefinirNaAcao] = useState<{ rotulo: string; filtros: LookupCriteriosEnvio } | null>(null);
+  const wAcaoAberta = wNaAcao && wAcoes.find((acao) => acao.rotulo === wNaAcao.rotulo);
   const wSequencia = useRef(0);
   const wDebounce = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -320,10 +321,10 @@ function Conteudo({
 
   return (
     <>
-    {wNaAcao && wAcao && (
+    {wNaAcao && wAcaoAberta && (
       <div className="cmp-lk-conteudo">
-        {wAcao.renderizar({
-          filtros: wNaAcao,
+        {wAcaoAberta.renderizar({
+          filtros: wNaAcao.filtros,
           concluir: (codigo) => {
             refAoFecharAcao.current = null;
             onConcluirAcao(codigo);
@@ -336,7 +337,7 @@ function Conteudo({
       </div>
     )}
     {/* a pesquisa fica montada, para voltar como estava */}
-    <div className="cmp-lk-conteudo" style={wNaAcao ? { display: "none" } : undefined} onKeyDown={prcAoTeclar}>
+    <div className="cmp-lk-conteudo" style={wAcaoAberta ? { display: "none" } : undefined} onKeyDown={prcAoTeclar}>
       {/* filtros extras: uma única linha; cada campo tem a largura própria do seu componente */}
       {(wTemDt || wTemCpf || wTemCnpj) && (
         <div data-filtros="" className="cmp-lk-filtros">
@@ -399,17 +400,22 @@ function Conteudo({
       )}
 
       <div className="cmp-lk-rodape">
-        {wAcao && (
-          <button
-            type="button"
-            className="cmp-botao cmp-botao-primario cmp-lk-botao cmp-lk-botao-acao"
-            onClick={() => {
-              refAoFecharAcao.current = prcVoltarDaAcao;
-              prcDefinirNaAcao(fncCriteriosDigitados(refFiltros.current));
-            }}
-          >
-            {wAcao.rotulo}
-          </button>
+        {wAcoes.length > 0 && (
+          <div className="cmp-lk-acoes">
+            {wAcoes.map((acao) => (
+              <button
+                key={acao.rotulo}
+                type="button"
+                className="cmp-botao cmp-botao-primario cmp-lk-botao cmp-lk-botao-acao"
+                onClick={() => {
+                  refAoFecharAcao.current = prcVoltarDaAcao;
+                  prcDefinirNaAcao({ rotulo: acao.rotulo, filtros: fncCriteriosDigitados(refFiltros.current) });
+                }}
+              >
+                {acao.rotulo}
+              </button>
+            ))}
+          </div>
         )}
         <button type="button" className="cmp-botao cmp-lk-botao" onClick={onCancelar}>
           Cancelar
